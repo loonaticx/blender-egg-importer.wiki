@@ -1,41 +1,3 @@
-# Tag & ObjectType Egg Attribute Properties
-``<Tag>`` nodes will automatically be translated into ``String`` properties, with the key becoming the property name and the value as it's default value.
-
-For example,
-```
-<Group> example {
-  <Tag> foo { bar }
-}
-```
-will give the ``example`` group a StringProperty named ``foo`` with the value ``bar``. **Note** that Blender does not support multiple properties with the same keyword.
-
-``<ObjectType>``s will be imported with ``ObjectType[n]`` with the keyword, starting from n=1.
-
-For example,
-```
-<Group> example {
-  <ObjectType> { dual }
-  <ObjectType> { collide }
-}
-```
-will give the ``example`` group a StringProperty named ``ObjectType1`` with value ``dual`` and another StringProperty named ``ObjectType2`` with value ``collide``. The delimiter resets for each node.
-
-**Notice:** Egg exporters will not automatically translate this back to an ``<ObjectType>``!
-
-# Normals
-
-The importer attempts to create a completely accurate representation of the
-model in Blender.  This means that it will only avoid importing a custom set
-of normal data if it can prove that Blender would generate the same normals.
-
-In many cases it will not be able to prove this, so it may unnecessarily
-create Split Normals Data for your mesh.  This may make the normals of the
-mesh look funny in Blender after editing or animation.
-
-To disable this, select the Mesh data tab, and under "Geometry Data", click
-"Clear Custom Split Normals Data".  You may also want to disable "Auto Smooth"
-if desired.
-
 # Animations
 
 Skeletal animations are supported, experimentally.  A model needs to be loaded
@@ -87,3 +49,74 @@ If you have files containing external references in a different configuration,
 please create an issue on GitHub and attach the model in question.
 
 Recursive references are not supported at present.
+
+# Normals
+
+The importer attempts to create a completely accurate representation of the
+model in Blender.  This means that it will only avoid importing a custom set
+of normal data if it can prove that Blender would generate the same normals.
+
+In many cases it will not be able to prove this, so it may unnecessarily
+create Split Normals Data for your mesh.  This may make the normals of the
+mesh look funny in Blender after editing or animation.
+
+To disable this, select the Mesh data tab, and under "Geometry Data", click
+"Clear Custom Split Normals Data".  You may also want to disable "Auto Smooth"
+if desired.
+
+# Texture References (TRefs)
+When Blender imports the texture files as defined in the egg file, it will create a corresponding *material* for the texture. Materials are created as the importer iterates through the ``<Polygon>`` nodes, meaning:
+
+If you have a ``<Polygon>`` with two or more assigned ``<TRef>``s, it will create a *new* material with those aggregated textures.
+```
+<Texture> lambert3SG {
+  foo.png
+  ...
+}
+<Texture> lambert2SG {
+  bar.png
+  ...
+}
+
+...
+
+  <Polygon> {
+    <Normal> { -1 0 0 }
+    <TRef> { lambert3SG }
+    <TRef> { lambert2SG }
+    <VertexRef> { 0 3 9 6 <Ref> { pCubeShape2.verts } }
+  }
+```
+Will create a new material named ``lambert3SG_lambert2SG`` that provides the registered texture paths foo.png and bar.png
+
+![image](https://github.com/user-attachments/assets/966f6709-ea93-4d03-bdb9-b677250f53d9)
+
+
+# User-Defined Egg Attribute Properties
+
+## Tag Properties
+``<Tag>`` nodes will automatically be translated into ``String`` properties, with the key becoming the property name and the value as it's default value.
+
+For example,
+```
+<Group> example {
+  <Tag> foo { bar }
+}
+```
+Will give the ``example`` group a StringProperty named ``foo`` with the value ``bar``. **Note** that Blender does not support multiple properties with the same keyword.
+
+## ObjectType Properties
+``<ObjectType>``s will be imported with ``ObjectType[n]`` with the keyword, starting from n=1.
+
+For example,
+```
+<Group> example {
+  <ObjectType> { dual }
+  <ObjectType> { collide }
+}
+```
+Will give the ``example`` group a StringProperty named ``ObjectType1`` with value ``dual`` and another StringProperty named ``ObjectType2`` with value ``collide``. The delimiter resets for each node.
+
+**Notice:** Egg exporters will not automatically translate this back to an ``<ObjectType>``!
+
+![image](https://github.com/user-attachments/assets/9c22256b-f5d2-49e7-943a-0cafe6f9f320)
