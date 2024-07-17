@@ -19,7 +19,7 @@ appropriate syntax by YABEE.
 
 If the optional checkbox titled "Load external instances" is ticked, each of
 the referenced files will be loaded as a separate scene, grouped, and
-instanced to the Empty using the DupliGroup functionality in Blender.  These
+instanced to the Empty using the [DupliGroup](https://docs.blender.org/manual/en/2.79/editors/3dview/object/properties/duplication/dupligroup.html) functionality in Blender (2.79).  These
 are ignored by YABEE, so the external references are preserved.
 
 Beware that the required syntax for external references is rather restrictive.
@@ -95,7 +95,7 @@ Will create a new material named ``lambert3SG_lambert2SG`` that provides the reg
 # User-Defined Egg Attribute Properties
 
 ## Tag Properties
-``<Tag>`` nodes will automatically be translated into ``String`` properties, with the key becoming the property name and the value as it's default value.
+``<Tag>`` nodes will automatically be translated into [StringProperties](https://docs.blender.org/api/current/bpy.types.StringProperty.html), with the key becoming the property name and the value as it's default value.
 
 For example,
 ```
