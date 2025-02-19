@@ -1,3 +1,7 @@
+Most features supported by bam2egg are implemented.  In particular, however,
+animation support is not yet finished.  Many other features still need to be
+tested.
+
 # Supported Features
 - .egg.pz and .egg.gz files
 - Basic geometry, incl. tristrips and trifans
