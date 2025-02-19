@@ -23,7 +23,7 @@ tested.
 - YABEE/flt2egg-style external references ('file' game property)
 
 # Unimplemented Features
-- Improve performance of parser
+- Shear animations are not supported at present. 
 - Lines, patches
 - NURBS surfaces and curves
 - Level of detail
